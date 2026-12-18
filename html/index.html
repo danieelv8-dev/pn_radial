@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Project Nashville — Radial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app" hidden aria-hidden="true">
+    <div class="click-outside" id="clickOutside" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-monogram"><b>N<span>.</span></b></div>
+        <div>
+          <div class="brand-name" id="brandName">PROJECT NASHVILLE</div>
+          <div class="brand-under"><span id="brandSubtitle">INTERAKCJE POSTACI</span> <span class="brand-dot"></span> MENU KOŁOWE</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="online-indicator"><i></i> SYSTEM AKTYWNY</span>
+        <button class="close-button" id="closeButton" aria-label="Zamknij menu"><span>×</span></button>
+      </div>
+    </header>
+
+    <section class="wheel-area" aria-label="Menu kołowe">
+      <svg id="wheel" role="group" viewBox="0 0 840 840" aria-label="Dostępne akcje">
+        <defs>
+          <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b9a5ff" stop-opacity=".6"/>
+            <stop offset="45%" stop-color="#aa72ff" stop-opacity=".15"/>
+            <stop offset="100%" stop-color="#6952c7" stop-opacity=".55"/>
+          </linearGradient>
+          <radialGradient id="wheelDisc" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1c1431" stop-opacity=".9" />
+            <stop offset="100%" stop-color="#070613" stop-opacity=".85" />
+          </radialGradient>
+        </defs>
+        <circle cx="420" cy="420" r="363" fill="none" stroke="#ab8eff" stroke-width="1" stroke-opacity=".09" />
+        <circle cx="420" cy="420" r="350" fill="none" stroke="url(#ringStroke)" stroke-width="1.6" stroke-dasharray="2 9" opacity=".85" />
+        <circle cx="420" cy="420" r="339" fill="url(#wheelDisc)" opacity=".46" />
+        <g id="segments"></g>
+        <circle cx="420" cy="420" r="148" fill="none" stroke="#a88bfc" stroke-opacity=".11" stroke-width="2" />
+        <circle cx="420" cy="420" r="144" fill="none" stroke="#a88bfc" stroke-opacity=".23" stroke-width="1" />
+      </svg>
+
+      <button type="button" class="core" id="backButton" aria-label="Zamknij menu">
+        <span class="core-edge" aria-hidden="true"></span>
+        <span class="core-topline">NASHVILLE <span>INTERFACE</span></span>
+        <span class="core-symbol" aria-hidden="true">N<span>.</span></span>
+        <span class="core-title" id="coreTitle">Menu główne</span>
+        <span class="core-description" id="coreDescription">Wybierz kategorię</span>
+        <span class="core-hint" aria-hidden="true">
+          <span id="backIcon">×</span>
+          <span id="backLabel">ZAMKNIJ</span>
+        </span>
+      </button>
+      <div class="orbit-label orbit-top">WYBIERZ AKCJĘ</div>
+      <div class="orbit-label orbit-bottom" id="pagination" hidden><span id="paginationLabel">01 / 01</span></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-left"><span class="footer-accent">●</span> SYSTEM INTERAKCJI <span class="footer-muted">/</span> PROJECT NASHVILLE</div>
+      <div class="footer-help"><span class="mouse-icon">◉</span> LEWY KLIK — WYBIERZ <span class="footer-split"></span> <kbd>ESC</kbd> — ZAMKNIJ</div>
+      <div class="footer-version">RADIAL / V1.0.9</div>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

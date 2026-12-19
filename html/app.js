@@ -6,12 +6,7 @@
   const coreTitle = document.getElementById('coreTitle');
   const coreDescription = document.getElementById('coreDescription');
   const backButton = document.getElementById('backButton');
-  const backLabel = document.getElementById('backLabel');
   const backIcon = document.getElementById('backIcon');
-  const paginationLabel = document.getElementById('paginationLabel');
-  const brandName = document.getElementById('brandName');
-  const brandSubtitle = document.getElementById('brandSubtitle');
-  const pagination = document.getElementById('pagination');
   const metryka = document.createElement('canvas').getContext('2d');
   metryka.font = '600 20px "Segoe UI", Arial, sans-serif';
   const svgNs = 'http://www.w3.org/2000/svg';
@@ -172,11 +167,8 @@
     current = Array.isArray(data.items) ? data.items.slice(0, 8) : [];
     title = String(data.title || 'Menu główne');
     hasBack = !!data.canGoBack;
-    pagination.hidden = Number(data.pages) <= 1;
-    paginationLabel.textContent = `${String(data.page || 1).padStart(2,'0')} / ${String(data.pages || 1).padStart(2,'0')}`;
     backButton.setAttribute('aria-label', hasBack ? 'Wróć do poprzedniego menu' : 'Zamknij menu');
-    backLabel.textContent = hasBack ? 'POWRÓT' : 'ZAMKNIJ';
-    backIcon.textContent = hasBack ? '←' : 'ESC';
+    backIcon.textContent = hasBack ? '←' : '×';
     segments.replaceChildren();
     current.forEach((item, index) => addWedge(item, index, current.length));
     resetPreview();
@@ -236,8 +228,6 @@
       if (typeof data.accent === 'string' && /^#[0-9a-fA-F]{6}$/.test(data.accent)) {
         setAccent(data.accent);
       }
-      brandName.textContent = data.brand || 'PROJECT NASHVILLE';
-      brandSubtitle.textContent = data.subtitle || 'INTERAKCJE POSTACI';
       renderMenu(data);
       opened = true;
       app.hidden = false;
@@ -254,7 +244,6 @@
   });
 
   document.getElementById('clickOutside').addEventListener('click', close);
-  document.getElementById('closeButton').addEventListener('click', close);
   backButton.addEventListener('click', back);
   document.addEventListener('keydown', event => {
     if (opened && event.key === 'Escape') {

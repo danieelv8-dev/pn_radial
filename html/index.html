@@ -10,24 +10,6 @@
   <main id="app" class="app" hidden aria-hidden="true">
     <div class="click-outside" id="clickOutside" aria-hidden="true"></div>
 
-    <header class="topbar">
-      <div class="brand-block">
-        <span class="brand-rule" aria-hidden="true"></span>
-        <div class="brand-copy">
-          <div class="brand-name" id="brandName">PROJECT NASHVILLE</div>
-          <div class="brand-under">
-            <span id="brandSubtitle">INTERAKCJE POSTACI</span>
-            <span class="brand-dot" aria-hidden="true"></span>
-            <span>RADIAL</span>
-          </div>
-        </div>
-      </div>
-      <button class="close-button" id="closeButton" type="button" aria-label="Zamknij menu">
-        <span class="close-label">ZAMKNIJ</span>
-        <span class="close-x" aria-hidden="true">×</span>
-      </button>
-    </header>
-
     <section class="wheel-area" aria-label="Menu kołowe">
       <svg id="wheel" role="group" viewBox="0 0 840 840" aria-label="Dostępne akcje">
         <circle class="wheel-disc" cx="420" cy="420" r="338" />
@@ -38,33 +20,11 @@
 
       <button type="button" class="core" id="backButton" aria-label="Zamknij menu">
         <span class="core-edge" aria-hidden="true"></span>
-        <span class="core-topline">PN / RADIAL</span>
         <span class="core-title" id="coreTitle">Menu główne</span>
         <span class="core-description" id="coreDescription">Wybierz kategorię</span>
-        <span class="core-hint" aria-hidden="true">
-          <span id="backIcon">ESC</span>
-          <span id="backLabel">ZAMKNIJ</span>
-        </span>
+        <span class="core-action" id="backIcon" aria-hidden="true">×</span>
       </button>
     </section>
-
-    <footer class="footer">
-      <div class="footer-help">
-        <span class="help-item">
-          <svg class="mouse-icon" viewBox="0 0 16 20" aria-hidden="true">
-            <rect x="3" y="1" width="10" height="17" rx="5" />
-            <path d="M8 1v6M3 7h10" />
-          </svg>
-          WYBIERZ
-        </span>
-        <span class="footer-split" aria-hidden="true"></span>
-        <span class="help-item"><kbd>ESC</kbd> ZAMKNIJ</span>
-      </div>
-      <div class="footer-page" id="pagination" hidden>
-        <span>STRONA</span>
-        <span id="paginationLabel">01 / 01</span>
-      </div>
-    </footer>
   </main>
   <script src="app.js"></script>
 </body>

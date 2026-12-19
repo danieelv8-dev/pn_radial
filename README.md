@@ -8,6 +8,8 @@ W paczce są wyłącznie opcje przeniesione z konfiguracji Nashville. Nie ma sek
 2. Uruchom `pn_radial` po `ox_lib`, `es_extended` i `ox_inventory`. Wyłącz poprzedni radial, jeśli też otwiera się pod F1.
 3. W konsoli serwera wpisz `restart pn_radial`. W grze otwórz menu przez F1 lub `/radial`.
 
+F1 korzysta z własnej komendy `pn_radial_open`, a `/radial` pozostaje aliasem. Jeśli w ustawieniach gry istnieje stary bind `radial` pod F1, usuń go lub przypisz go do innego klawisza — inaczej stary zasób może nadal otwierać drugie menu.
+
 `/radialzamknij` zamyka menu. `/radialopcje` wypisuje w F8 wersję i widoczne pozycje ze wszystkich stron. Kliknięcie środka wraca o poziom wyżej lub zamyka menu główne.
 
 ## Zmiany w 1.0.15 — naprawa nadpisywania plików

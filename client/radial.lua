@@ -207,7 +207,7 @@ local function pozycjeDoWyswietlenia()
 end
 
 local function odswiezMenu()
-    if not otwarte or not nuiGotowe then return end
+    if not otwarte or not nuiGotowe then return nil end
     if not sciezkaMenu(aktualneMenu) then
         aktualneMenu, historia, aktualnaStrona = 'root', {}, 1
     end
@@ -237,6 +237,9 @@ local function odswiezMenu()
         ostatniaSygnatura = sygnatura
         SendNUIMessage(pakiet)
     end
+    -- Return the same packet for the NUI readiness response. This avoids
+    -- replaying a queued open message while the page is still starting.
+    return pakiet
 end
 PN.OdswiezMenu = odswiezMenu
 
@@ -285,7 +288,7 @@ end
 
 -- Fokus otrzymuje wyłącznie otwarte menu z gotowym NUI.
 local function pokazMenu()
-    if not otwarte or not nuiGotowe then return end
+    if not otwarte or not nuiGotowe then return nil end
     if not przejetyFokus then
         SetNuiFocus(true, true)
         przejetyFokus = true
@@ -300,7 +303,7 @@ local function pokazMenu()
             end
         end)
     end
-    odswiezMenu()
+    return odswiezMenu()
 end
 
 local function otworzMenu(id)
@@ -325,12 +328,19 @@ local function przelaczMenu()
 end
 PN.PrzelaczMenu = przelaczMenu
 
-RegisterCommand(Config.Komenda, function()
-    przelaczMenu()
-end, false)
+local function otworzZKomendy()
+    -- Both entry points only open. A repeated key event must not toggle the
+    -- menu into a second open/close state; Escape closes it as well.
+    otworzMenu()
+end
+
+-- Keep the compatibility command, but do not let another radial own F1 by
+-- registering the same generic command name.
+RegisterCommand(Config.Komenda, otworzZKomendy, false)
+RegisterCommand('pn_radial_open', otworzZKomendy, false)
 
 -- Natywne przypisanie klawisza FiveM; użytkownik może zmienić je w ustawieniach gry.
-RegisterKeyMapping(Config.Komenda, 'Project Nashville - menu kołowe', 'keyboard', Config.KlawiszRadial or 'F1')
+RegisterKeyMapping('pn_radial_open', 'Project Nashville - menu kołowe', 'keyboard', Config.KlawiszRadial or 'F1')
 
 RegisterCommand(Config.KomendaZamknij, function()
     zamknijMenu()
@@ -339,15 +349,16 @@ end, false)
 RegisterNUICallback('gotowe', function(_, cb)
     nuiGotowe = true
     ostatniaSygnatura = nil
-    if not otwarte then
+    local stan
+    if not otwarte or IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then
         -- The page can be loaded before the first key press. Explicitly keep it hidden.
         zamknijMenu()
-    elseif IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then
-        zamknijMenu()
     else
-        pokazMenu()
+        -- Include the current packet in the response so the page never has to
+        -- replay an open message received before its JavaScript was ready.
+        stan = pokazMenu()
     end
-    cb({ ok = true, otwarte = otwarte })
+    cb({ ok = true, otwarte = otwarte, stan = stan })
 end)
 
 RegisterNUICallback('zamknij', function(_, cb)

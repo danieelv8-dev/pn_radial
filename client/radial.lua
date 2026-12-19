@@ -347,7 +347,7 @@ RegisterNUICallback('gotowe', function(_, cb)
     else
         pokazMenu()
     end
-    cb({ ok = true })
+    cb({ ok = true, otwarte = otwarte })
 end)
 
 RegisterNUICallback('zamknij', function(_, cb)

@@ -258,7 +258,7 @@ RegisterNetEvent('esx:setJob', zapiszPrace)
 RegisterNetEvent('esx:onPlayerLogout', function() zapiszPrace(nil) end)
 
 local function zamknijMenu()
-    if not otwarte then return end
+    -- Always dismiss NUI, even if its state was already out of sync.
     otwarte = false
     widoczneOpcje = {}
     ostatniaSygnatura = nil
@@ -339,7 +339,10 @@ end, false)
 RegisterNUICallback('gotowe', function(_, cb)
     nuiGotowe = true
     ostatniaSygnatura = nil
-    if otwarte and (IsPauseMenuActive() or IsEntityDead(PlayerPedId())) then
+    if not otwarte then
+        -- The page can be loaded before the first key press. Explicitly keep it hidden.
+        zamknijMenu()
+    elseif IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then
         zamknijMenu()
     else
         pokazMenu()

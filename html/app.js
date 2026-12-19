@@ -199,6 +199,23 @@
     });
   }
 
+  function hideMenu() {
+    app.hidden = true;
+    app.setAttribute('aria-hidden', 'true');
+    opened = false;
+    selecting = false;
+    closing = false;
+    generacja += 1;
+    segments.replaceChildren();
+  }
+
+  function showMenu() {
+    app.hidden = false;
+    app.setAttribute('aria-hidden', 'false');
+    opened = true;
+    closing = false;
+  }
+
   async function select(id) {
     if (selecting || closing || !opened) return;
     selecting = true;
@@ -210,9 +227,10 @@
   async function close() {
     if (!opened || closing) return;
     closing = true;
-    const poprzednia = generacja;
-    await post('zamknij');
-    if (poprzednia === generacja) closing = false;
+    const request = post('zamknij');
+    // Never leave the overlay stuck if Lua has already lost track of its state.
+    hideMenu();
+    await request;
   }
 
   function back() {
@@ -229,17 +247,9 @@
         setAccent(data.accent);
       }
       renderMenu(data);
-      opened = true;
-      app.hidden = false;
-      app.setAttribute('aria-hidden', 'false');
+      showMenu();
     } else if (data.otwarte === false) {
-      app.hidden = true;
-      app.setAttribute('aria-hidden', 'true');
-      opened = false;
-      selecting = false;
-      closing = false;
-      generacja += 1;
-      segments.replaceChildren();
+      hideMenu();
     }
   });
 
@@ -260,5 +270,6 @@
       await new Promise(resolve => setTimeout(resolve, 250));
     }
   }
+  hideMenu();
   zglosGotowosc();
 })();

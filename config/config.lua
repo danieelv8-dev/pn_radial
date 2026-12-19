@@ -1,6 +1,7 @@
 Config = {}
 
--- Komenda do otwierania menu i domyślny klawisz (FiveM Key Mapping).
+-- /radial pozostaje aliasem; F1 używa własnej komendy pn_radial_open,
+-- żeby inny zasób radial nie przejął mapowania klawisza.
 Config.Komenda = 'radial'
 Config.KomendaZamknij = 'radialzamknij'
 Config.KlawiszRadial = 'F1'

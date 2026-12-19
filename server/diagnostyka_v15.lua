@@ -1,9 +1,11 @@
 -- Project Nashville | Diagnostyka rzeczywistych plikow zasobu, tylko serwer.
 -- Nie wykonuje sprawdzanych plikow, nie zmienia ich i nie wysyla danych.
 local pliki = {
-    { sciezka = 'config/config.lua', bajty = 1552, suma = 'd54c0ffc', lua = true },
-    { sciezka = 'client/radial.lua', bajty = 23687, suma = '4f6d6d4a', lua = true },
-    { sciezka = 'html/app.js', bajty = 12013, suma = 'e11e03be', lua = false },
+    { sciezka = 'config/config.lua', bajty = 1616, suma = 'db332ad8', lua = true },
+    { sciezka = 'client/radial.lua', bajty = 24563, suma = 'db6997e0', lua = true },
+    { sciezka = 'html/app.js', bajty = 12484, suma = '271071d3', lua = false },
+    { sciezka = 'html/style.css', bajty = 4840, suma = '4dbffbf6', lua = false },
+    { sciezka = 'html/index.html', bajty = 1251, suma = 'd3518704', lua = false },
     { sciezka = 'fxmanifest.lua', bajty = 538, suma = '4ad6b31a', lua = true },
 }
 local function sumaKontrolna(dane)

@@ -55,9 +55,6 @@
   let closing = false;
   let generacja = 0;
   let nuiGotowe = false;
-  let oczekujacyStan = null;
-  let zamkniecieOdebrane = false;
-  let otwarciePoZamknieciu = false;
 
   function makeSvg(tag, attrs = {}) {
     const element = document.createElementNS(svgNs, tag);
@@ -239,9 +236,6 @@
   async function close() {
     if (!opened || closing) return;
     closing = true;
-    oczekujacyStan = null;
-    zamkniecieOdebrane = false;
-    otwarciePoZamknieciu = false;
     const request = post('zamknij');
     // Never leave the overlay stuck if Lua has already lost track of its state.
     hideMenu();
@@ -256,23 +250,10 @@
 
   window.addEventListener('message', event => {
     const data = event.data;
-    if (!data || data.action !== 'pn_radial:stan') return;
+    if (!data || data.action !== 'pn_radial:stan' || !nuiGotowe) return;
     if (data.otwarte === true && data.items && typeof data.items === 'object') {
-      if (!nuiGotowe) {
-        // Remember whether this open came after a closed startup message.
-        oczekujacyStan = data;
-        otwarciePoZamknieciu = zamkniecieOdebrane;
-        return;
-      }
       showState(data);
     } else if (data.otwarte === false) {
-      if (!nuiGotowe) {
-        zamkniecieOdebrane = true;
-        oczekujacyStan = data;
-        otwarciePoZamknieciu = false;
-      } else {
-        oczekujacyStan = null;
-      }
       hideMenu();
     }
   });
@@ -286,26 +267,18 @@
     }
   });
 
-  // Po starcie CEF nie pokazuj niczego. Gotowość pozwala Lua obsłużyć
-  // także żądanie otwarcia, które przyszło przed załadowaniem strony.
+  // Po starcie CEF nie pokazuj niczego. Lua zwraca aktualny stan w odpowiedzi
+  // na gotowe; komunikaty sprzed gotowości są celowo ignorowane.
   async function zglosGotowosc() {
     for (let proba = 0; proba < 12; proba++) {
       const odpowiedz = await post('gotowe');
       if (odpowiedz && odpowiedz.ok) {
         nuiGotowe = true;
-        const stan = oczekujacyStan;
-        const noweOtwarcie = stan && stan.otwarte === true && otwarciePoZamknieciu;
-        oczekujacyStan = null;
-        zamkniecieOdebrane = false;
-        otwarciePoZamknieciu = false;
-        if (odpowiedz.otwarte === false) {
-          if (noweOtwarcie) showState(stan);
-          else hideMenu();
-          return;
-        }
-        if (stan && stan.otwarte === true && stan.items && typeof stan.items === 'object') {
+        const stan = odpowiedz.stan;
+        if (odpowiedz.otwarte === true && stan && stan.otwarte === true
+          && stan.items && typeof stan.items === 'object') {
           showState(stan);
-        } else if (stan) {
+        } else {
           hideMenu();
         }
         return;

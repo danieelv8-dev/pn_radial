@@ -88,13 +88,13 @@
   }
 
   function limitText(value, limit = 24) {
-    const valueText = String(value ?? '');
+    const valueText = String(value === null || value === undefined ? '' : value);
     return valueText.length > limit ? `${valueText.slice(0, limit - 1)}…` : valueText;
   }
 
   // Dopasuj do faktycznej szerokości tekstu, nie do liczby liter.
   function labelLines(value, maxWidth = 164) {
-    const label = String(value ?? '').trim().replace(/\s+/g, ' ');
+    const label = String(value === null || value === undefined ? '' : value).trim().replace(/\s+/g, ' ');
     const miesciSie = tekst => metryka.measureText(tekst).width <= maxWidth;
     if (miesciSie(label)) return [label];
     const skroc = tekst => {
@@ -139,7 +139,7 @@
       transform: `translate(${punkt.x},${punkt.y})`});
     const lines = labelLines(item.label);
     const icon = makeSvg('g', {class: 'wedge-icon', transform: `translate(-15,${lines.length === 2 ? -38 : -28}) scale(1.25)`});
-    icon.innerHTML = Object.hasOwn(ICONS, item.icon) ? ICONS[item.icon] : ICONS.circle;
+    icon.innerHTML = Object.prototype.hasOwnProperty.call(ICONS, item.icon) ? ICONS[item.icon] : ICONS.circle;
     const label = makeSvg('text', {class: 'wedge-label'});
     lines.forEach((line, lineIndex) => {
       const text = makeSvg('tspan', {x: 0, y: (lines.length === 2 ? 9 : 19) + 22 * lineIndex});
@@ -266,7 +266,8 @@
   // także żądanie otwarcia, które przyszło przed załadowaniem strony.
   async function zglosGotowosc() {
     for (let proba = 0; proba < 12; proba++) {
-      if ((await post('gotowe'))?.ok) return;
+      const odpowiedz = await post('gotowe');
+      if (odpowiedz && odpowiedz.ok) return;
       await new Promise(resolve => setTimeout(resolve, 250));
     }
   }

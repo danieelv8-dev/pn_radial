@@ -8,6 +8,8 @@ W paczce są wyłącznie opcje przeniesione z konfiguracji Nashville. Nie ma sek
 2. Uruchom `pn_radial` po `ox_lib`, `es_extended` i `ox_inventory`. Wyłącz poprzedni radial, jeśli też otwiera się pod F1.
 3. W konsoli serwera wpisz `restart pn_radial`. W grze otwórz menu przez F1 lub `/radial`.
 
+Ta wersja ładuje `html/index.nui.html`, `html/style.nui.css` i `html/app.nui.js`. Stare `index.html`, `style.css` i `app.js` nie są już referencjonowane, więc resztki po nadpisaniu bez obcięcia pliku nie uruchomią drugiego menu.
+
 F1 korzysta z własnej komendy `pn_radial_open`, a `/radial` pozostaje aliasem. Jeśli w ustawieniach gry istnieje stary bind `radial` pod F1, usuń go lub przypisz go do innego klawisza — inaczej stary zasób może nadal otwierać drugie menu.
 
 `/radialzamknij` zamyka menu. `/radialopcje` wypisuje w F8 wersję i widoczne pozycje ze wszystkich stron. Kliknięcie środka wraca o poziom wyżej lub zamyka menu główne.
@@ -108,7 +110,7 @@ Dostępne są też angielskie aliasy: `OpenRadial`, `CloseRadial`, `AddRadialOpt
 | `rodzic` | ID menu nadrzędnego (`root` to poziom pierwszy). |
 | `etykieta` | Tekst lub funkcja zwracająca tekst. |
 | `opis` | Tekst lub funkcja zwracająca tekst. |
-| `ikona` | Nazwa ikony w `html/app.js` (domyślnie `circle`). |
+| `ikona` | Nazwa ikony w `html/app.nui.js` (domyślnie `circle`). |
 | `kolejnosc` | Liczba; niższa = wcześniej. |
 | `podmenu` | `true` dla kategorii posiadającej kolejne opcje. |
 | `akcja` | Funkcja wykonywana po kliknięciu (dla zwykłej opcji). |

@@ -7,7 +7,7 @@ Config.KlawiszRadial = 'F1'
 
 Config.Marka = 'PROJECT NASHVILLE'
 Config.Podpis = 'INTERAKCJE POSTACI'
-Config.Kolor = '#a78bfa'
+Config.Kolor = '#d7f36b'
 
 -- W jednym okręgu mieści się maksymalnie 8 kafelków.
 -- Dłuższe listy otrzymują strony z przyciskami Poprzednia / Następna.

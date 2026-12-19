@@ -13,7 +13,7 @@
   const brandSubtitle = document.getElementById('brandSubtitle');
   const pagination = document.getElementById('pagination');
   const metryka = document.createElement('canvas').getContext('2d');
-  metryka.font = '700 20px "Segoe UI", Arial, sans-serif';
+  metryka.font = '600 20px "Segoe UI", Arial, sans-serif';
   const svgNs = 'http://www.w3.org/2000/svg';
 
   const ICONS = {
@@ -66,6 +66,18 @@
     return element;
   }
 
+  function setAccent(value) {
+    const hex = value.slice(1);
+    const red = parseInt(hex.slice(0, 2), 16);
+    const green = parseInt(hex.slice(2, 4), 16);
+    const blue = parseInt(hex.slice(4, 6), 16);
+    const luminance = (red * 299 + green * 587 + blue * 114) / 1000;
+    const root = document.documentElement.style;
+    root.setProperty('--accent', value);
+    root.setProperty('--accent-rgb', `${red}, ${green}, ${blue}`);
+    root.setProperty('--accent-ink', luminance > 150 ? '#111311' : '#ffffff');
+  }
+
   function polar(radius, angle) {
     const radians = angle * Math.PI / 180;
     return {x: 420 + radius * Math.cos(radians), y: 420 + radius * Math.sin(radians)};
@@ -86,9 +98,9 @@
   }
 
   // Dopasuj do faktycznej szerokości tekstu, nie do liczby liter.
-  function labelLines(value) {
+  function labelLines(value, maxWidth = 164) {
     const label = String(value ?? '').trim().replace(/\s+/g, ' ');
-    const miesciSie = tekst => metryka.measureText(tekst).width <= 126;
+    const miesciSie = tekst => metryka.measureText(tekst).width <= maxWidth;
     if (miesciSie(label)) return [label];
     const skroc = tekst => {
       if (miesciSie(tekst)) return tekst;
@@ -115,12 +127,17 @@
 
   function addWedge(item, i, count) {
     const step = 360 / count;
-    const gap = Math.min(2.1, step * 0.06);
+    const gap = Math.min(0.9, step * 0.025);
     const offset = count === 1 ? -270 : -90;
     const start = offset + step * i + gap;
     const end = offset + step * (i + 1) - gap;
     const middle = (start + end) / 2;
-    const group = makeSvg('g', {class: 'wedge', role: 'button', tabindex: '0', 'aria-label': item.label});
+    const group = makeSvg('g', {
+      class: item.specjalna ? 'wedge wedge-special' : 'wedge',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': item.label
+    });
     const path = makeSvg('path', {d: wedgePath(start, end), class: 'wedge-shape'});
     const punkt = polar(246, middle);
     const tresc = makeSvg('g', {class: 'wedge-content', 'aria-hidden': 'true',
@@ -159,7 +176,7 @@
     paginationLabel.textContent = `${String(data.page || 1).padStart(2,'0')} / ${String(data.pages || 1).padStart(2,'0')}`;
     backButton.setAttribute('aria-label', hasBack ? 'Wróć do poprzedniego menu' : 'Zamknij menu');
     backLabel.textContent = hasBack ? 'POWRÓT' : 'ZAMKNIJ';
-    backIcon.textContent = hasBack ? '←' : '×';
+    backIcon.textContent = hasBack ? '←' : 'ESC';
     segments.replaceChildren();
     current.forEach((item, index) => addWedge(item, index, current.length));
     resetPreview();
@@ -217,7 +234,7 @@
     if (!data || data.action !== 'pn_radial:stan') return;
     if (data.otwarte === true && data.items && typeof data.items === 'object') {
       if (typeof data.accent === 'string' && /^#[0-9a-fA-F]{6}$/.test(data.accent)) {
-        document.documentElement.style.setProperty('--accent', data.accent);
+        setAccent(data.accent);
       }
       brandName.textContent = data.brand || 'PROJECT NASHVILLE';
       brandSubtitle.textContent = data.subtitle || 'INTERAKCJE POSTACI';

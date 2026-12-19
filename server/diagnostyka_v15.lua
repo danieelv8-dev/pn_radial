@@ -3,10 +3,10 @@
 local pliki = {
     { sciezka = 'config/config.lua', bajty = 1616, suma = 'db332ad8', lua = true },
     { sciezka = 'client/radial.lua', bajty = 24563, suma = 'db6997e0', lua = true },
-    { sciezka = 'html/app.js', bajty = 12484, suma = '271071d3', lua = false },
-    { sciezka = 'html/style.css', bajty = 4840, suma = '4dbffbf6', lua = false },
-    { sciezka = 'html/index.html', bajty = 1251, suma = 'd3518704', lua = false },
-    { sciezka = 'fxmanifest.lua', bajty = 538, suma = '4ad6b31a', lua = true },
+    { sciezka = 'html/app.nui.js', bajty = 12484, suma = '271071d3', lua = false },
+    { sciezka = 'html/style.nui.css', bajty = 4840, suma = '4dbffbf6', lua = false },
+    { sciezka = 'html/index.nui.html', bajty = 1237, suma = 'f94084e8', lua = false },
+    { sciezka = 'fxmanifest.lua', bajty = 554, suma = '5d54b902', lua = true },
 }
 local function sumaKontrolna(dane)
     local a, b = 1, 0

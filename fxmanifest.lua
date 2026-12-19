@@ -8,12 +8,12 @@ author 'Project Nashville'
 description 'Polskie, autorskie menu kołowe dla Project Nashville (ESX Legacy)'
 version '1.0.15'
 
-ui_page 'html/index.html'
+ui_page 'html/index.nui.html'
 
 files {
-    'html/index.html',
-    'html/style.css',
-    'html/app.js'
+    'html/index.nui.html',
+    'html/style.nui.css',
+    'html/app.nui.js'
 }
 
 shared_scripts {

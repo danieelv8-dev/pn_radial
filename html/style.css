@@ -25,10 +25,13 @@ body {
 button { font: inherit; cursor: pointer; }
 
 .app {
+  display: none;
   position: fixed;
   inset: 0;
   overflow: hidden;
 }
+
+.app:not([hidden]) { display: block; }
 
 .click-outside {
   position: absolute;
